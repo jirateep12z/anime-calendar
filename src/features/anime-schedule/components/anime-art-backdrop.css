@@ -1,0 +1,27 @@
+.anime-art-scrim {
+  background-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    color-mix(in oklab, var(--background) 6%, transparent) 30px,
+    color-mix(in oklab, var(--background) 21%, transparent) 60px,
+    color-mix(in oklab, var(--background) 40%, transparent) 90px,
+    color-mix(in oklab, var(--background) 59%, transparent) 120px,
+    color-mix(in oklab, var(--background) 74%, transparent) 150px,
+    color-mix(in oklab, var(--background) 80%, transparent) 180px
+  );
+}
+
+@media (width >= 40rem) {
+  .anime-art-cover-fade {
+    mask-image: linear-gradient(
+      to left,
+      rgb(0 0 0) 55%,
+      rgb(0 0 0 / 93%) 62.5%,
+      rgb(0 0 0 / 74%) 70%,
+      rgb(0 0 0 / 50%) 77.5%,
+      rgb(0 0 0 / 26%) 85%,
+      rgb(0 0 0 / 7%) 92.5%,
+      transparent 100%
+    );
+  }
+}
