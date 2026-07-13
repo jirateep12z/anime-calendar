@@ -1,0 +1,124 @@
+.app-bottom-nav {
+  --app-bottom-nav-spring-easing: ease-out;
+  --app-bottom-nav-item-radius: calc(var(--radius) * 0.8);
+  --app-bottom-nav-lens-cross-expansion: 0.75rem;
+  --app-bottom-nav-lens-main-expansion: 0.5rem;
+}
+
+@media (display-mode: standalone) and (width < 110rem) {
+  .app-bottom-nav {
+    --app-bottom-nav-item-radius: 1.625rem;
+  }
+}
+
+@supports (transition-timing-function: linear(0, 1)) {
+  .app-bottom-nav {
+    --app-bottom-nav-spring-easing: linear(
+      0,
+      0.066,
+      0.219,
+      0.406,
+      0.589,
+      0.749,
+      0.874,
+      0.965,
+      1.023,
+      1.055,
+      1.067,
+      1.066,
+      1.058,
+      1.046,
+      1.033,
+      1.021,
+      1.012,
+      1.005,
+      1,
+      0.997,
+      0.996,
+      0.995,
+      0.996,
+      0.997,
+      1
+    );
+  }
+}
+
+.app-bottom-nav-lens-track {
+  transition: translate 300ms ease-out;
+}
+
+.app-bottom-nav-lens-track[data-axis='x'] {
+  translate: calc(var(--navigation-indicator-index) * 100%) 0;
+}
+
+.app-bottom-nav-lens-track[data-axis='y'] {
+  translate: 0 calc(var(--navigation-indicator-index) * 100%);
+}
+
+[data-lens-phase='scrubbing'] > .app-bottom-nav-lens-track {
+  transition: none;
+}
+
+[data-lens-phase='scrubbing'] > .app-bottom-nav-lens-track[data-axis='x'] {
+  translate: var(--navigation-scrub-offset, 0px) 0;
+}
+
+[data-lens-phase='scrubbing'] > .app-bottom-nav-lens-track[data-axis='y'] {
+  translate: 0 var(--navigation-scrub-offset, 0px);
+}
+
+[data-lens-phase='settling'] > .app-bottom-nav-lens-track {
+  transition-duration: 500ms;
+  transition-timing-function: var(--app-bottom-nav-spring-easing);
+}
+
+.app-bottom-nav-lens {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-color: color-mix(in oklab, var(--primary) 15%, transparent);
+  transition-property: inset, border-radius, background-color, box-shadow;
+  transition-duration: 500ms;
+  transition-timing-function: var(--app-bottom-nav-spring-easing);
+}
+
+[data-lens-phase='scrubbing'] .app-bottom-nav-lens {
+  border-radius: calc(
+    var(--app-bottom-nav-item-radius) +
+      var(--app-bottom-nav-lens-cross-expansion)
+  );
+  background-color: color-mix(in oklab, var(--primary) 12%, transparent);
+  box-shadow:
+    inset 0 1px 0 0 color-mix(in oklab, white 40%, transparent),
+    inset 0 0 0 1px color-mix(in oklab, var(--foreground) 12%, transparent);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  backdrop-filter: blur(12px) saturate(180%);
+}
+
+[data-lens-phase='scrubbing'] > [data-axis='x'] > .app-bottom-nav-lens {
+  inset: calc(-1 * var(--app-bottom-nav-lens-cross-expansion))
+    calc(-1 * var(--app-bottom-nav-lens-main-expansion));
+}
+
+[data-lens-phase='scrubbing'] > [data-axis='y'] > .app-bottom-nav-lens {
+  inset: calc(-1 * var(--app-bottom-nav-lens-main-expansion))
+    calc(-1 * var(--app-bottom-nav-lens-cross-expansion));
+}
+
+.app-bottom-nav-item-icon {
+  transition: scale 500ms var(--app-bottom-nav-spring-easing);
+}
+
+[data-lens-phase='scrubbing']
+  [data-highlighted='true']
+  .app-bottom-nav-item-icon {
+  scale: 1.15;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-bottom-nav-lens-track,
+  .app-bottom-nav-lens,
+  .app-bottom-nav-item-icon {
+    transition: none;
+  }
+}
